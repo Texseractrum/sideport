@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "laptop-browser": {
+      "command": "/Users/YOU/.local/bin/sideport",
+      "args": [
+        "mcp-browser",
+        "laptop"
+      ]
+    },
+    "laptop-computer": {
+      "command": "/Users/YOU/.local/bin/sideport",
+      "args": [
+        "mcp-computer",
+        "laptop"
+      ]
+    }
+  }
+}

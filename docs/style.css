@@ -1,0 +1,238 @@
+:root {
+  --ink: #101e3b;
+  --copy: #41516c;
+  --blue: #085bdb;
+  --tint: #f1f6fe;
+  --line: #d9e2f1;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+* {box-sizing:border-box}
+body, h1, h2, h3, p, figure, ol, pre {margin:0}
+body {background:#fff}
+[hidden] {display:none !important}
+.wrap {width:min(88%, 1240px); margin-inline:auto}
+svg {width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle}
+.symbols {position:absolute; width:0; height:0}
+.skip {position:absolute; top:-100px; left:20px; padding:12px; background:#fff; z-index:10}
+.skip:focus {top:8px}
+a {color:var(--blue); text-underline-offset:3px; text-decoration-thickness:1px}
+a:hover {text-decoration:none; color:#003d99}
+:focus-visible {outline:3px solid #0054cd; outline-offset:4px; border-radius:4px}
+button {padding:0; border:0; color:inherit; background:none; font:inherit; cursor:pointer; display:inline-flex; align-items:center; justify-content:center}
+header, nav, .brand, nav a, .actions, .actions a, footer, .cli a {display:flex; align-items:center}
+header {justify-content:space-between; height:104px}
+header a, footer a, .actions a, .cli a {text-decoration:none; color:inherit}
+.brand {gap:11px; font-weight:690; letter-spacing:-1.15px; font-size:26px}
+.brand img {display:block; filter:drop-shadow(0 2px 2px #1049b526)}
+nav, footer {gap:34px; font-size:16px; font-weight:520; letter-spacing:-.25px}
+nav a, .build, .cli a {gap:.18em}
+nav a:hover, footer a:hover, .actions .build:hover {color:var(--blue)}
+nav a svg, .build svg, .cli a svg {width:1em; height:1em; stroke-width:2.1}
+.hero {display:grid; grid-template-columns:47% 53%; align-items:center; padding:clamp(36px,4.5vw,74px) 0 clamp(76px,8vw,126px)}
+.intro {padding-right:4%}
+h1, h2 {font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight:660; text-wrap:balance}
+h1 {font-size:clamp(50px,5.22vw,74px); line-height:1.025; letter-spacing:-.052em}
+.intro>p {font-size:clamp(19px,1.51vw,22px); line-height:1.5; color:var(--copy); letter-spacing:-.025em; max-width:22em; margin:26px 0 34px}
+.actions {gap:clamp(16px,1.85vw,29px); flex-wrap:wrap; font-size:17px; letter-spacing:-.35px; font-weight:570}
+.actions .primary {color:white; background:var(--blue); gap:9px; padding:0 22px; height:52px; border-radius:14px; box-shadow:inset 0 1px 0 #ffffff40,0 2px 4px #0848ae20}
+.actions .primary:hover, .connect:hover {background:#004abf}
+.actions .primary svg {stroke-width:2.1}
+.actions .build {font-size:16px; color:var(--ink); padding-block:9px}
+.requirements {font-size:14px; color:#54647c; margin-top:21px; letter-spacing:-.12px; line-height:1.65}
+.requirements a {color:inherit; text-decoration-color:#a5b2c8}
+.requirements a:hover {color:var(--blue)}
+/* A working corner of a desktop, with the menu attached to its status item. */
+.demo {min-width:0; --bar:37px; --anchor:37%; --pane: min(60%, 358px); color:#161c2d; align-self:center}
+.desktop {min-width:0; width:100%; position:relative; isolation:isolate; overflow:hidden; background:#4868bf url(inlet.webp) 50% center/cover no-repeat; aspect-ratio:1.215; min-height:412px; border-radius:26px; box-shadow:inset 0 0 0 1px #2134671c}
+.menubar {height:var(--bar); display:flex; align-items:center; padding:0 20px 0 var(--anchor); gap:15px; white-space:nowrap; color:white; background:#152e6540; font-size:14px; font-weight:560; letter-spacing:-.28px; text-shadow:0 1px 2px #06205144}
+.menubar button {height:100%; width:40px; margin-right:1px; flex:none; border-radius:7px}
+.menubar button[aria-expanded="true"], .menubar button:hover {background:#fff3}
+.menubar button:focus-visible {outline-color:white; outline-offset:-3px}
+.menubar svg {height:18px; width:18px; stroke-width:2.3}
+.menubar button svg {height:22px; width:22px; stroke-width:1.8}
+.menubar .wifi {width:22px; height:22px; stroke-width:2.5; margin-left:auto}
+.panel {position:absolute; top:calc(var(--bar) + 14px); right:5.5%; width:var(--pane); border-radius:18px; padding:0 16px; background:#f5f8ffe8; backdrop-filter:blur(24px) saturate(135%); box-shadow:inset 0 0 0 1px #ffffff8c,0 0 0 1px #101b3626,0 22px 50px #07144240,0 3px 9px #1126541a; font-size:15px; letter-spacing:-.27px}
+.panel:before {content:""; position:absolute; bottom:calc(100% - 1px); left:calc(50% - 11px); border:11px solid transparent; border-top:none; border-bottom-color:#eef5ff}
+.panel button {flex:none}
+.panel-head, .device, .agent {display:flex; align-items:center; gap:10px}
+.panel-head {height:46px; border-bottom:1px solid #0d1e451a; gap:7px}
+.panel-head button, .more {width:26px; height:30px; border-radius:7px}
+.panel-head svg {width:18px; height:18px; stroke-width:1.7}
+.panel-head button:hover, .more:hover, .agent:hover {background:#15294c0e}
+#home .panel-head strong {margin-right:auto}
+.panel strong {font-weight:615}
+.device {height:69px; position:relative}
+.device+.device:before {content:""; position:absolute; top:0; right:0; left:49px; border-top:1px solid #0d1e451a}
+.computer {width:38px; height:38px; stroke-width:1.9}
+.identity {flex:auto; line-height:1.38; white-space:nowrap}
+.identity span {display:flex; gap:6px; align-items:center; color:#51596a; font-size:13px; margin-top:2px}
+.identity span:before {content:""; width:8px; height:8px; border-radius:50%; background:#23b85d; box-shadow:inset 0 0 0 .5px #0001}
+.connect {height:29px; padding:0 13px; border-radius:8px; background:#0667e6; color:white; font-weight:510; font-size:14px; letter-spacing:-.13px; box-shadow:0 1px 2px #09235319}
+.more {margin-right:0; color:#404957}
+.more svg {width:20px; height:20px; stroke-width:1.5}
+.agent {width:100%; justify-content:flex-start; border-top:1px solid #0d1e451a; height:44px; color:#424d60; font-size:14px; letter-spacing:-.2px}
+.agent svg:first-child {width:18px; height:18px; stroke-width:1.7}
+.agent svg:last-child {margin-left:auto; width:14px; height:14px; transform:rotate(180deg)}
+.try {position:absolute; inset:auto 0 0; padding:48px 14px 19px; background:linear-gradient(transparent,#07143f94); color:white; font-size:14px; font-weight:500; letter-spacing:-.07px; text-align:center; pointer-events:none}
+#detail {padding-bottom:15px}
+.message {font-size:14px; line-height:1.42; margin:16px 0; letter-spacing:-.14px}
+.message p {margin-top:6px; color:#3f4e63}
+/* The guide follows the order of the first real connection. */
+.guide {background:var(--tint)}
+.guide-grid, .cli, .faq {display:grid; grid-template-columns:43% 57%; padding-block:90px}
+.guide-intro, .cli>div:first-child {padding-right:15%}
+h2 {font-size:clamp(38px,3.75vw,54px); line-height:1.04; letter-spacing:-.052em}
+h3 {font-size:23px; font-weight:620; letter-spacing:-.04em; line-height:1.25}
+.guide p, .cli p, .faq p {font-size:18px; line-height:1.55; letter-spacing:-.013em; color:var(--copy); max-width:55ch}
+.guide-intro p, .cli p {margin-top:20px; max-width:36ch}
+.steps {list-style:none; padding:0; counter-reset:step}
+.steps li {position:relative; padding-left:55px; counter-increment:step; scroll-margin:32px}
+.steps li+li {margin-top:38px}
+.steps li:before {content:counter(step); display:grid; place-items:center; position:absolute; left:0; top:-2px; width:34px; aspect-ratio:1; border-radius:50%; background:#dbe9ff; font-weight:610; color:#104fa8; font-size:17px}
+.steps p {margin-top:7px}
+.steps strong {font-weight:575; color:#263751}
+code {font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:.91em}
+.cli {align-items:center}
+.cli a {color:var(--blue); margin-top:22px; font-weight:560; font-size:17px; width:fit-content}
+.cli a:hover {text-decoration:underline}
+.terminal {border-radius:16px; overflow:hidden; background:#112344; color:#fff; width:100%; min-width:0}
+.titlebar {background:#1d355c; height:42px; display:flex; align-items:center; padding-inline:16px; gap:7px; position:relative}
+.titlebar i {width:11px; height:11px; background:#ff7168; border-radius:50%}
+.titlebar i:nth-child(2) {background:#ffd05d}
+.titlebar i:nth-child(3) {background:#62d884}
+.titlebar span {position:absolute; left:50%; transform:translateX(-50%); font-size:14px; color:#e5eeff}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; padding:24px 28px 27px; font-size:17px; line-height:1.65}
+pre span {color:#bdcdea}
+pre b {color:#73c7ff}
+.faq {border-top:1px solid var(--line); padding-top:74px}
+details {border-bottom:1px solid var(--line)}
+summary {cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:19px 0; font-size:21px; font-weight:560; letter-spacing:-.55px; list-style:none}
+summary::-webkit-details-marker {display:none}
+summary:after {content:'+'; font-size:25px; font-weight:380; color:var(--blue)}
+details[open] summary:after {content:'−'}
+.faq p {padding-bottom:24px}
+footer {border-top:1px solid var(--line); padding-block:36px; font-size:15px}
+footer .brand {font-size:21px; margin-right:auto; gap:8px}
+@media(max-width:1210px){
+ .demo {--pane:320px; --anchor:calc(94.5% - 180px)}
+ .panel {padding-inline:14px; font-size:14px}
+ .device {gap:8px; height:65px}
+ .connect {padding:0 11px; font-size:13.5px}
+ .menubar {gap:13px; padding-right:14px}
+ .computer {width:34px; height:34px}
+ .actions {gap:18px; font-size:16px}
+ .actions .primary {padding-inline:18px; height:50px}
+ .actions .build {font-size:15px}
+}
+@media(min-width:1211px){.demo {--anchor:calc(94.5% - min(30%,179px) - 20px)}}
+@media(max-width:1050px){
+ .wrap {width:91%}
+ .menubar {gap:11px; font-size:13px}
+ .menubar button {margin-left:0}
+ .menubar .wifi {margin-left:0}
+ .menubar svg:not(button svg,.wifi) {width:15px}
+ .intro>p {font-size:18px; margin:22px 0 28px}
+ .intro h1 {font-size:4.98vw}
+ .actions {gap:12px}
+ .actions .primary {padding-inline:16px; gap:7px}
+ .guide-grid, .cli, .faq {grid-template-columns:41% 59%; padding-block:72px}
+ .guide p, .cli p, .faq p {font-size:17px}
+}
+@media(max-width:890px){
+ .wrap {width:min(88%,660px)}
+ header {height:84px}
+ nav {gap:22px; font-size:15px}
+ .hero, .guide-grid, .cli, .faq {grid-template-columns:minmax(0,1fr); gap:40px; padding-block:54px}
+ .hero {gap:45px; padding-top:40px}
+ .intro {padding:0}
+ .intro h1 {font-size:clamp(45px,8.2vw,64px)}
+ .intro>p {max-width:29em; font-size:20px}
+ .actions {gap:22px; font-size:17px}
+ .actions .primary {padding-inline:21px}
+ .actions .build {font-size:16px}
+ .demo {--pane:min(78%,350px); --anchor:calc(94.5% - min(39%,175px) - 20px)}
+ .desktop {min-height:382px; aspect-ratio:1.31}
+ .menubar {gap:9px; padding-right:10px}
+ .menubar .wifi {margin-left:auto}
+ .guide-intro, .cli>div:first-child {padding-right:0}
+ .guide-intro p, .cli p {max-width:52ch; margin-top:15px}
+ .guide-intro br {display:none}
+ .guide-intro h2 {max-width:11ch}
+ .faq {gap:22px}
+}
+@media(max-width:580px){
+ .wrap {width:89%}
+ header {height:76px}
+ header .brand {font-size:23px; gap:8px}
+ header img {width:31px; height:31px}
+ nav {gap:18px; font-size:15px}
+ nav .cli-link {display:none}
+ .hero {padding:28px 0 48px; gap:34px}
+ .intro h1 {font-size:clamp(36px,11.22vw,56px); letter-spacing:-.048em}
+ .intro>p {margin:18px 0 24px; font-size:18px; line-height:1.45}
+ .actions {gap:16px; font-size:15.5px}
+ .actions .primary {height:47px; padding-inline:14px; border-radius:12px}
+ .actions .build {font-size:14px; gap:1px}
+ .requirements {font-size:13px; margin-top:15px}
+ .demo {--bar:32px; --pane:min(91%,320px); --anchor:calc(95.5% - min(45.5%,160px) - 17px)}
+ .desktop {border-radius:20px; min-height:372px; aspect-ratio:1.1; background-position:34% center}
+ .menubar {font-size:12px; gap:9px; padding-right:10px}
+ .menubar button {width:34px}
+ .menubar button svg {width:19px}
+ .menubar .wifi {width:18px}
+ .panel {right:4.5%; border-radius:15px; padding-inline:12px}
+ .panel-head {height:39px}
+ .device {height:59px; gap:7px}
+ .agent {height:39px}
+ .identity span {font-size:12px; margin-top:1px}
+ .try {font-size:13px; padding-bottom:16px}
+ .steps li {padding-left:40px}
+ .steps li:before {width:28px; font-size:15px}
+ .steps li+li {margin-top:30px}
+ h2 {font-size:37px}
+ h3, summary {font-size:19px}
+ .guide p, .cli p, .faq p {font-size:16.5px}
+ .guide-grid, .cli {gap:32px; padding-block:48px}
+ pre {padding:18px; font-size:14px}
+ footer {gap:17px; font-size:14px; flex-wrap:wrap}
+ footer .brand {font-size:18px}
+}
+@media(max-width:385px){
+ .actions {gap:10px; font-size:14px}
+ .actions .primary {padding-inline:11px; gap:5px}
+ .actions .build {font-size:13px}
+ .device {gap:5px}
+ .computer {width:28px}
+ .panel {font-size:13px; padding-inline:9px}
+ .connect {padding-inline:9px}
+ .more {width:22px}
+ .menubar>svg:nth-of-type(2) {display:none}
+ .identity span {font-size:11px}
+ .menubar {gap:7px}
+ footer {gap:13px; font-size:13px}
+ footer .brand img {display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes menu-in {from {opacity:0; transform:translateY(-5px)} to {opacity:1; transform:none}}
+ .panel:not([hidden]) {animation:menu-in .22s ease-out}
+ .connect:active {transform:scale(.97)}
+}
+@media(max-width:420px){
+ .menubar {gap:7px; padding-right:8px}
+ .menubar>svg:nth-of-type(2) {display:none}
+ .intro>p {max-width:100%}
+}
+@media(max-width:345px){
+ .device {gap:4px}
+ .identity strong {font-size:12px}
+ .computer {width:25px}
+ .menubar>svg:nth-of-type(3) {display:none}
+ .intro h1 {font-size:10.6vw}
+ .actions {gap:12px; align-items:flex-start; flex-direction:column}
+ .actions .build {padding:0}
+ .requirements {line-height:1.5}
+}

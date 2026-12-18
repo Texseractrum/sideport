@@ -1,0 +1,22 @@
+.DS_Store
+/build/
+/.build/
+/.swiftpm/
+*.xcuserstate
+xcuserdata/
+# Local settings, connection files and signing material never belong in the repo.
+devices.json
+agent.json
+known_hosts*
+Connections/
+*.vncloc
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+*.app/
+*.zip
+*.dmg
+.env*
